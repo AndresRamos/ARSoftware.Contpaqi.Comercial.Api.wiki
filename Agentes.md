@@ -1,1 +1,250 @@
-# Modelo
+# Modelos
+
+## `Agente`
+
+### Propiedades
+### `codigo`
+- **tipo**: string
+- **descripcion**: Código del agente.
+### `nombre`
+- **tipo**: string
+- **descripcion**: Nombre del agente.
+### `tipo`
+- **tipo**: enum
+- **descripcion**: Tipo del agente
+- **valores posibles**: `Ventas`, `Cobro`, `VentasCobro`
+### `datosExtra`
+- **tipo**: dictionary
+- **descripcion**: Datos extra del agente.
+- **observaciones**: Los datos extra es un diccionario del esquema completo de la tabla de agentes en la base de datos, donde la llave es el nombre del campo en la base de datos y el valor es el valor del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
+
+### Ejemplo
+```json
+{
+  "codigo": "AGE001",
+  "nombre": "Agente 1",
+  "tipo": "VentasCobro",
+  "datosExtra": {
+    "CCOMISIONVENTAAGENTE": "5",
+    "CCOMISIONCOBROAGENTE": "10"
+  }
+}
+```
+
+# Solicitudes
+
+## Buscar Agentes
+
+### ContpaqiRequest
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `BuscarAgentesRequest`
+
+#### `Model`
+##### `id` (opcional)
+- **tipo**: integer
+- **nullable**: true
+- **descripcon**: Parametro para buscar agentes por id.
+##### `codigo` (opcional)
+- **tipo**: string
+- **nullable**: true
+- **descripcon**: Parametro para buscar agentes por código.
+##### `sqlQuery` (opcional)
+- **tipo**: string
+- **nullable**: true
+- **descripcon**: Parametro para buscar agentes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+
+#### `Options`
+##### `cargarDatosExtra`
+- **tipo**: boolean
+- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
+
+#### Ejemplo
+```json
+{
+  "$type": "BuscarAgentesRequest",
+  "model": {
+    "id": 0,
+    "codigo": "CTE001",
+    "sqlQuery": "CTIPOAGENTE = 1"
+  },
+  "options": {
+    "cargarDatosExtra": false
+  }
+}
+```
+
+### ContpaqiResponse
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `BuscarAgentesResponse`
+
+#### `Model`
+##### `numeroRegistros`
+- **tipo**: integer
+- **descripcon**: Número de agentes encontrados.
+##### `agentes`
+- **tipo**: array de [Agente](#agente)
+- **descripcon**: Lista de agentes encontrados.
+
+#### Ejemplo
+```json
+{
+  "$type": "BuscarAgentesResponse",
+  "model": {
+    "numeroRegistros": 1,
+    "agentes": [
+      {
+        "codigo": "AGE001",
+        "nombre": "Agente 1",
+        "tipo": "VentasCobro",
+        "datosExtra": {
+          "CCOMISIONVENTAAGENTE": "5",
+          "CCOMISIONCOBROAGENTE": "10"
+        }
+      }
+    ]
+  }
+}
+```
+
+## Crear Agente
+
+### ContpaqiRequest
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `CrearAgenteRequest`
+
+#### `Model`
+##### `agente`
+- **tipo**: [Agente](#agente)
+- **descripcon**: Agente a crear.
+
+#### `Options`
+##### `cargarDatosExtra`
+- **tipo**: boolean
+- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
+
+#### Ejemplo:
+```json
+{
+  "$type": "CrearAgenteRequest",
+  "model": {
+    "agente": {
+      "codigo": "AGE001",
+      "nombre": "Agente 1",
+      "tipo": "VentasCobro",
+      "datosExtra": {
+        "CCOMISIONVENTAAGENTE": "5",
+        "CCOMISIONCOBROAGENTE": "10"
+      }
+    }
+  },
+  "options": {
+    "cargarDatosExtra": false
+  }
+}
+```
+
+### ContpaqiResponse
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `CrearAgenteResponse`
+
+#### `Model`
+##### `agente`
+- **tipo**: [Agente](#agente)
+- **descripcon**: Agente creado.
+
+#### Ejemplo
+```json
+{
+  "$type": "CrearAgenteResponse",
+  "model": {
+    "agente": {
+      "codigo": "AGE001",
+      "nombre": "Agente 1",
+      "tipo": "VentasCobro",
+      "datosExtra": {
+        "CCOMISIONVENTAAGENTE": "5",
+        "CCOMISIONCOBROAGENTE": "10"
+      }
+    }
+  }
+}
+```
+
+## Actualizar Agente
+
+### ContpaqiRequest
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `ActualizarAgenteRequest`
+
+#### `Model`
+##### `codigoAgente`
+- **tipo**: string
+- **descripcon**: Código del agente a actualizar.
+##### `datosAgente`
+- **tipo**: dictionary
+- **descripcon**: Datos del agente a actualizar.
+- **observaciones**: Los datos del agente es un diccionario donde la llave es el nombre del campo de la tabla de agentes en la base de datos y el valor es un valor valido del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
+
+#### `Options`
+##### `cargarDatosExtra`
+- **tipo**: boolean
+- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
+
+#### Ejemplo
+```json
+{
+  "$type": "ActualizarAgenteRequest",
+  "model": {
+    "codigoAgente": "AGE001",
+    "datosAgente": {
+      "CCOMISIONVENTAAGENTE": "5",
+      "CCOMISIONCOBROAGENTE": "10"
+    }
+  },
+  "options": {
+    "cargarDatosExtra": false
+  }
+}
+```
+
+### ContpaqiResponse
+
+#### `$Type`
+- **tipo**: string
+- **valor**: `ActualizarAgenteResponse`
+
+#### `Model`
+##### `agente`
+- **tipo**: [Agente](#agente)
+- **descripcon**: Agente actualizado.
+
+#### Ejemplo
+```json
+{
+  "$type": "ActualizarAgenteResponse",
+  "model": {
+    "agente": {
+      "codigo": "AGE001",
+      "nombre": "Agente 1",
+      "tipo": "VentasCobro",
+      "datosExtra": {
+        "CCOMISIONVENTAAGENTE": "5",
+        "CCOMISIONCOBROAGENTE": "10"
+      }
+    }
+  }
+}
+```
