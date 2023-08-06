@@ -3,17 +3,20 @@
 ## `Agente`
 
 ### Propiedades
-### `codigo`
+#### `id`
+- **tipo**: integer
+- **descripcion**: Id del agente.
+#### `codigo`
 - **tipo**: string
 - **descripcion**: Código del agente.
-### `nombre`
+#### `nombre`
 - **tipo**: string
 - **descripcion**: Nombre del agente.
-### `tipo`
+#### `tipo`
 - **tipo**: enum
-- **descripcion**: Tipo del agente
-- **valores posibles**: `Ventas`, `Cobro`, `VentasCobro`
-### `datosExtra`
+- **descripcion**: Tipo del agente.
+- **valores posibles**: `Ventas`, `VentasCobro`, `Cobro`, `FiguraTransporte`, `MedioTransporte`
+#### `datosExtra`
 - **tipo**: dictionary
 - **descripcion**: Datos extra del agente.
 - **observaciones**: Los datos extra es un diccionario del esquema completo de la tabla de agentes en la base de datos, donde la llave es el nombre del campo en la base de datos y el valor es el valor del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
@@ -21,12 +24,16 @@
 ### Ejemplo
 ```json
 {
-  "codigo": "AGE001",
-  "nombre": "Agente 1",
+  "id": 0,
+  "codigo": "AGENTEPRUEBA",
+  "nombre": "AGENTE DE PRUEBAS",
   "tipo": "VentasCobro",
   "datosExtra": {
     "CCOMISIONVENTAAGENTE": "5",
-    "CCOMISIONCOBROAGENTE": "10"
+    "CCOMISIONCOBROAGENTE": "10",
+    "CTEXTOEXTRA1": "Texto extra 1",
+    "CTEXTOEXTRA2": "Texto extra 2",
+    "CTEXTOEXTRA3": "Texto extra 3"
   }
 }
 ```
@@ -45,15 +52,15 @@
 ##### `id` (opcional)
 - **tipo**: integer
 - **nullable**: true
-- **descripcon**: Parametro para buscar agentes por id.
+- **descripcon**: Parámetro para buscar agentes por id.
 ##### `codigo` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parametro para buscar agentes por código.
+- **descripcon**: Parámetro para buscar agentes por código.
 ##### `sqlQuery` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parametro para buscar agentes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+- **descripcon**: Parámetro para buscar agentes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
 
 #### `Options`
 ##### `cargarDatosExtra`
@@ -66,9 +73,9 @@
 {
   "$type": "BuscarAgentesRequest",
   "model": {
-    "id": 0,
-    "codigo": "CTE001",
-    "sqlQuery": "CTIPOAGENTE = 1"
+    "id": 1,
+    "codigo": "AGENTEPRUEBA",
+    "sqlQuery": "CNOMBREAGENTE = \u0027AGENTE DE PRUEBAS\u0027"
   },
   "options": {
     "cargarDatosExtra": false
@@ -85,7 +92,7 @@
 #### `Model`
 ##### `numeroRegistros`
 - **tipo**: integer
-- **descripcon**: Número de agentes encontrados.
+- **descripcon**: Número de registros encontrados.
 ##### `agentes`
 - **tipo**: array de [Agente](#agente)
 - **descripcon**: Lista de agentes encontrados.
@@ -98,12 +105,16 @@
     "numeroRegistros": 1,
     "agentes": [
       {
-        "codigo": "AGE001",
-        "nombre": "Agente 1",
+        "id": 0,
+        "codigo": "AGENTEPRUEBA",
+        "nombre": "AGENTE DE PRUEBAS",
         "tipo": "VentasCobro",
         "datosExtra": {
           "CCOMISIONVENTAAGENTE": "5",
-          "CCOMISIONCOBROAGENTE": "10"
+          "CCOMISIONCOBROAGENTE": "10",
+          "CTEXTOEXTRA1": "Texto extra 1",
+          "CTEXTOEXTRA2": "Texto extra 2",
+          "CTEXTOEXTRA3": "Texto extra 3"
         }
       }
     ]
@@ -130,18 +141,22 @@
 - **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
-#### Ejemplo:
+#### Ejemplo
 ```json
 {
   "$type": "CrearAgenteRequest",
   "model": {
     "agente": {
-      "codigo": "AGE001",
-      "nombre": "Agente 1",
+      "id": 0,
+      "codigo": "AGENTEPRUEBA",
+      "nombre": "AGENTE DE PRUEBAS",
       "tipo": "VentasCobro",
       "datosExtra": {
         "CCOMISIONVENTAAGENTE": "5",
-        "CCOMISIONCOBROAGENTE": "10"
+        "CCOMISIONCOBROAGENTE": "10",
+        "CTEXTOEXTRA1": "Texto extra 1",
+        "CTEXTOEXTRA2": "Texto extra 2",
+        "CTEXTOEXTRA3": "Texto extra 3"
       }
     }
   },
@@ -168,12 +183,16 @@
   "$type": "CrearAgenteResponse",
   "model": {
     "agente": {
-      "codigo": "AGE001",
-      "nombre": "Agente 1",
+      "id": 0,
+      "codigo": "AGENTEPRUEBA",
+      "nombre": "AGENTE DE PRUEBAS",
       "tipo": "VentasCobro",
       "datosExtra": {
         "CCOMISIONVENTAAGENTE": "5",
-        "CCOMISIONCOBROAGENTE": "10"
+        "CCOMISIONCOBROAGENTE": "10",
+        "CTEXTOEXTRA1": "Texto extra 1",
+        "CTEXTOEXTRA2": "Texto extra 2",
+        "CTEXTOEXTRA3": "Texto extra 3"
       }
     }
   }
@@ -208,10 +227,13 @@
 {
   "$type": "ActualizarAgenteRequest",
   "model": {
-    "codigoAgente": "AGE001",
+    "codigoAgente": "AGENTEPRUEBA",
     "datosAgente": {
       "CCOMISIONVENTAAGENTE": "5",
-      "CCOMISIONCOBROAGENTE": "10"
+      "CCOMISIONCOBROAGENTE": "10",
+      "CTEXTOEXTRA1": "Texto extra 1",
+      "CTEXTOEXTRA2": "Texto extra 2",
+      "CTEXTOEXTRA3": "Texto extra 3"
     }
   },
   "options": {
@@ -237,12 +259,16 @@
   "$type": "ActualizarAgenteResponse",
   "model": {
     "agente": {
-      "codigo": "AGE001",
-      "nombre": "Agente 1",
+      "id": 0,
+      "codigo": "AGENTEPRUEBA",
+      "nombre": "AGENTE DE PRUEBAS",
       "tipo": "VentasCobro",
       "datosExtra": {
         "CCOMISIONVENTAAGENTE": "5",
-        "CCOMISIONCOBROAGENTE": "10"
+        "CCOMISIONCOBROAGENTE": "10",
+        "CTEXTOEXTRA1": "Texto extra 1",
+        "CTEXTOEXTRA2": "Texto extra 2",
+        "CTEXTOEXTRA3": "Texto extra 3"
       }
     }
   }
