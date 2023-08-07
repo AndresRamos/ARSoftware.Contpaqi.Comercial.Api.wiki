@@ -8,49 +8,49 @@ Bienvenido a la documentacion de AR Software - CONTPAQi Comercial API!
 * [Enviar Solicitud](https://github.com/AndresRamos/ARSoftware.Contpaqi.Comercial.Api/wiki/Enviar-Solicitud)
 
 ## Agentes
-* [Agente](Agentes.md#agente)
-* [Buscar Agentes](Agentes.md#buscar-agentes)
-* [Crear Agente](Agentes.md#crear-agente)
-* [Actualizar Agente](Agentes.md#actualizar-agente)
+* [Agente](Agentes#agente)
+* [Buscar Agentes](Agentes#buscar-agentes)
+* [Crear Agente](Agentes#crear-agente)
+* [Actualizar Agente](Agentes#actualizar-agente)
 
 ## Almacenes
-* [Almacen](Almacenes.md#almacen)
-* [Buscar Almacenes](Almacenes.md#buscar-almacenes)
-* [Crear Almacen](Almacenes.md#crear-almacen)
-* [Actualizar Almacen](Almacenes.md#actualizar-almacen)
+* [Almacen](Almacenes#almacen)
+* [Buscar Almacenes](Almacenes#buscar-almacenes)
+* [Crear Almacen](Almacenes#crear-almacen)
+* [Actualizar Almacen](Almacenes#actualizar-almacen)
 
 ## Clientes
-* [Cliente](Clientes.md#cliente)
-* [Buscar Clientes](Clientes.md#buscar-clientes)
-* [Crear Cliente](Clientes.md#crear-cliente)
-* [Actualizar Cliente](Clientes.md#actualizar-cliente)
-* [Eliminar Cliente](Clientes.md#eliminar-cliente)
+* [Cliente](Clientes#cliente)
+* [Buscar Clientes](Clientes#buscar-clientes)
+* [Crear Cliente](Clientes#crear-cliente)
+* [Actualizar Cliente](Clientes#actualizar-cliente)
+* [Eliminar Cliente](Clientes#eliminar-cliente)
 
 ## Conceptos
-* [Concepto](Conceptos.md#concepto)
-* [Buscar Conceptos](Conceptos.md#buscar-conceptos)
+* [Concepto](Conceptos#concepto)
+* [Buscar Conceptos](Conceptos#buscar-conceptos)
 
 ## Documentos
-* [Documento](Documentos.md#documento)
-* [Buscar Documentos](Documentos.md#buscar-documentos)
-* [Crear Documento](Documentos.md#crear-documento)
-* [Actualizar Documento](Documentos.md#actualizar-documento)
-* [Eliminar Documento](Documentos.md#eliminar-documento)
-* [Cancelar Documento](Documentos.md#cancelar-documento)
-* [Timbrar Documento](Documentos.md#timbrar-documento)
-* [Generar Documento Digital](Documentos.md#generar-documento-digital)
-* [Saldar Documento](Documentos.md#saldar-documento)
+* [Documento](Documentos#documento)
+* [Buscar Documentos](Documentos#buscar-documentos)
+* [Crear Documento](Documentos#crear-documento)
+* [Actualizar Documento](Documentos#actualizar-documento)
+* [Eliminar Documento](Documentos#eliminar-documento)
+* [Cancelar Documento](Documentos#cancelar-documento)
+* [Timbrar Documento](Documentos#timbrar-documento)
+* [Generar Documento Digital](Documentos#generar-documento-digital)
+* [Saldar Documento](Documentos#saldar-documento)
 
 ## Empresas
-* [Empresa](Empresas.md#empresa)
-* [Buscar Empresas](Empresas.md#buscar-empresas)
+* [Empresa](Empresas#empresa)
+* [Buscar Empresas](Empresas#buscar-empresas)
 
 ## Movimientos
-* [Movimiento](Movimientos.md#movimiento)
+* [Movimiento](Movimientos#movimiento)
 
 ## Productos
-* [Producto](Productos.md#producto)
-* [Buscar Productos](Productos.md#buscar-productos)
-* [Crear Producto](Productos.md#crear-producto)
-* [Actualizar Producto](Productos.md#actualizar-producto)
-* [Eliminar Producto](Productos.md#eliminar-producto)
+* [Producto](Productos#producto)
+* [Buscar Productos](Productos#buscar-productos)
+* [Crear Producto](Productos#crear-producto)
+* [Actualizar Producto](Productos#actualizar-producto)
+* [Eliminar Producto](Productos#eliminar-producto)
