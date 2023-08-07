@@ -45,15 +45,15 @@
 ##### `id` (opcional)
 - **tipo**: integer
 - **nullable**: true
-- **descripcon**: Parámetro para buscar almacenes por id.
+- **descripcion**: Parámetro para buscar almacenes por id.
 ##### `codigo` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar almacenes por código.
+- **descripcion**: Parámetro para buscar almacenes por código.
 ##### `sqlQuery` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar almacenes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+- **descripcion**: Parámetro para buscar almacenes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
 
 #### `Options`
 ##### `cargarDatosExtra` (opcional)

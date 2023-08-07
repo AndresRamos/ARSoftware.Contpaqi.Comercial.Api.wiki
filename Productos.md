@@ -5,23 +5,23 @@
 ### Propiedades
 #### `id`
 - **tipo**: integer
-- **descripcon**: Id del producto.
+- **descripcion**: Id del producto.
 #### `codigo`
 - **tipo**: string
-- **descripcon**: Código del producto.
+- **descripcion**: Código del producto.
 #### `nombre`
 - **tipo**: string
-- **descripcon**: Nombre del producto.
+- **descripcion**: Nombre del producto.
 #### `tipo`
 - **tipo**: enum
-- **descripcon**: Tipo del producto.
+- **descripcion**: Tipo del producto.
 - **valores posibles**: `Producto`, `Paquete`, `Servicio`
 #### `claveSat`
 - **tipo**: string
-- **descripcon**: Clave SAT del producto.
+- **descripcion**: Clave SAT del producto.
 #### `datosExtra`
 - **tipo**: dictionary
-- **descripcon**: Datos extra del producto.
+- **descripcion**: Datos extra del producto.
 - **observaciones**: Los datos extra es un diccionario del esquema completo de la tabla de productos en la base de datos, donde la llave es el nombre del campo en la base de datos y el valor es el valor del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
 
 ### Ejemplo
@@ -55,20 +55,20 @@
 ##### `id` (opcional)
 - **tipo**: integer
 - **nullable**: true
-- **descripcon**: Parámetro para buscar productos por id.
+- **descripcion**: Parámetro para buscar productos por id.
 ##### `codigo` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar productos por código.
+- **descripcion**: Parámetro para buscar productos por código.
 ##### `sqlQuery` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar productos por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+- **descripcion**: Parámetro para buscar productos por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
 
 #### `Options`
 ##### `cargarDatosExtra` (opcional)
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra del producto en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra del producto en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -95,10 +95,10 @@
 #### `Model`
 ##### `numeroRegistros`
 - **tipo**: integer
-- **descripcon**: Número de registros encontrados.
+- **descripcion**: Número de registros encontrados.
 ##### `productos`
 - **tipo**: array de [Producto](#producto)
-- **descripcon**: Lista de productos encontrados.
+- **descripcion**: Lista de productos encontrados.
 
 #### Ejemplo
 ```json
@@ -136,12 +136,12 @@
 #### `Model`
 ##### `producto`
 - **tipo**: [Producto](#producto)
-- **descripcon**: Producto a crear.
+- **descripcion**: Producto a crear.
 
 #### `Options`
 ##### `cargarDatosExtra` (opcional)
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra del producto en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra del producto en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -178,7 +178,7 @@
 #### `Model`
 ##### `producto`
 - **tipo**: [Producto](#producto)
-- **descripcon**: Producto creado.
+- **descripcion**: Producto creado.
 
 #### Ejemplo
 ```json
@@ -213,16 +213,16 @@
 #### `Model`
 ##### `codigoProducto`
 - **tipo**: string
-- **descripcon**: Código del producto a actualizar.
+- **descripcion**: Código del producto a actualizar.
 ##### `datosProducto`
 - **tipo**: dictionary
-- **descripcon**: Datos del producto a actualizar.
+- **descripcion**: Datos del producto a actualizar.
 - **observaciones**: Los datos del agente es un diccionario donde la llave es el nombre del campo de la tabla de productos en la base de datos y el valor es un valor valido del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
 
 #### `Options`
 ##### `cargarDatosExtra` (opcional)
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra del producto en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra del producto en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -253,7 +253,7 @@
 #### `Model`
 ##### `producto`
 - **tipo**: [Producto](#producto)
-- **descripcon**: Producto actualizado.
+- **descripcion**: Producto actualizado.
 
 #### Ejemplo
 ```json
@@ -288,7 +288,7 @@
 #### `Model`
 ##### `codigoProducto`
 - **tipo**: string
-- **descripcon**: Código del producto a eliminar.
+- **descripcion**: Código del producto a eliminar.
 
 #### `Options`
 

@@ -45,15 +45,15 @@
 ##### `id` (opcional)
 - **tipo**: integer
 - **nullable**: true
-- **descripcon**: Parámetro para buscar conceptos por id.
+- **descripcion**: Parámetro para buscar conceptos por id.
 ##### `codigo` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar conceptos por código.
+- **descripcion**: Parámetro para buscar conceptos por código.
 ##### `sqlQuery` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar conceptos por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+- **descripcion**: Parámetro para buscar conceptos por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
 
 #### `Options`
 ##### `cargarDatosExtra` (opcional)

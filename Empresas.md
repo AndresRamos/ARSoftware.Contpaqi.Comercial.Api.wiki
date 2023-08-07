@@ -83,7 +83,7 @@ El modelo de la solicitud es un objecto vacío.
 #### `Options`
 ##### `cargarDatosExtra`
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra en la respuesta.
 
 #### Ejemplo
 ```json

@@ -52,20 +52,20 @@
 ##### `id` (opcional)
 - **tipo**: integer
 - **nullable**: true
-- **descripcon**: Parámetro para buscar agentes por id.
+- **descripcion**: Parámetro para buscar agentes por id.
 ##### `codigo` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar agentes por código.
+- **descripcion**: Parámetro para buscar agentes por código.
 ##### `sqlQuery` (opcional)
 - **tipo**: string
 - **nullable**: true
-- **descripcon**: Parámetro para buscar agentes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
+- **descripcion**: Parámetro para buscar agentes por SQL. El valor debe ser el WHERE clause y debes asegurarte de sanatizar tu SQL.
 
 #### `Options`
 ##### `cargarDatosExtra`
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -92,10 +92,10 @@
 #### `Model`
 ##### `numeroRegistros`
 - **tipo**: integer
-- **descripcon**: Número de registros encontrados.
+- **descripcion**: Número de registros encontrados.
 ##### `agentes`
 - **tipo**: array de [Agente](#agente)
-- **descripcon**: Lista de agentes encontrados.
+- **descripcion**: Lista de agentes encontrados.
 
 #### Ejemplo
 ```json
@@ -133,12 +133,12 @@
 #### `Model`
 ##### `agente`
 - **tipo**: [Agente](#agente)
-- **descripcon**: Agente a crear.
+- **descripcion**: Agente a crear.
 
 #### `Options`
 ##### `cargarDatosExtra`
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -175,7 +175,7 @@
 #### `Model`
 ##### `agente`
 - **tipo**: [Agente](#agente)
-- **descripcon**: Agente creado.
+- **descripcion**: Agente creado.
 
 #### Ejemplo
 ```json
@@ -210,16 +210,16 @@
 #### `Model`
 ##### `codigoAgente`
 - **tipo**: string
-- **descripcon**: Código del agente a actualizar.
+- **descripcion**: Código del agente a actualizar.
 ##### `datosAgente`
 - **tipo**: dictionary
-- **descripcon**: Datos del agente a actualizar.
+- **descripcion**: Datos del agente a actualizar.
 - **observaciones**: Los datos del agente es un diccionario donde la llave es el nombre del campo de la tabla de agentes en la base de datos y el valor es un valor valido del campo en la base de datos. Para conocer los campos disponibles y sus tipos, consulta la documentación del esquema de la base de datos de CONTPAQi Comercial.
 
 #### `Options`
 ##### `cargarDatosExtra`
 - **tipo**: boolean
-- **descripcon**: Indica si se deben cargar los datos extra en la respuesta.
+- **descripcion**: Indica si se deben cargar los datos extra en la respuesta.
 - **observaciones**: Cargar los datos extra puede alentar el procesamiento de la solicitud ya que se carga el esquema completo de la base de datos de cada registro.
 
 #### Ejemplo
@@ -251,7 +251,7 @@
 #### `Model`
 ##### `agente`
 - **tipo**: [Agente](#agente)
-- **descripcon**: Agente actualizado.
+- **descripcion**: Agente actualizado.
 
 #### Ejemplo
 ```json
