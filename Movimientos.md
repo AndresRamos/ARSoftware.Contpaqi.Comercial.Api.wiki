@@ -22,13 +22,13 @@
 - **tipo**: decimal
 - **descripcion**: Subtotal del movimiento.
 #### `descuentos`
-- **tipo**: [DescuentosMovimiento](#DescuentosMovimiento)
+- **tipo**: [DescuentosMovimiento](#descuentosmovimiento)
 - **descripcion**: Descuentos del movimiento.
 #### `impuestos`
-- **tipo**: [ImpuestosMovimiento](#ImpuestosMovimiento)
+- **tipo**: [ImpuestosMovimiento](#impuestosmovimiento)
 - **descripcion**: Impuestos del movimiento.
 #### `retenciones`
-- **tipo**: [RetencionesMovimiento](#RetencionesMovimiento)
+- **tipo**: [RetencionesMovimiento](#retencionesmovimientoMovimiento)
 - **descripcion**: Retenciones del movimiento.
 #### `total`
 - **tipo**: decimal
@@ -40,8 +40,8 @@
 - **tipo**: string
 - **descripcion**: Observaciones del movimiento.
 #### `seriesCapas`
-- **tipo**: array de [SeriesCapas](#SeriesCapas)
-- **descripcion**: Series y capas del movimiento.
+- **tipo**: array de [SeriesCapas](#seriescapas)
+- **descripcion**: Series o capas del movimiento.
 #### `datosExtra`
 - **tipo**: dictionary
 - **descripcion**: Datos extra del movimiento.
