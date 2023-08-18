@@ -10,14 +10,15 @@ El Worker Service o Sincronizador es un servicio que se instala localmente en el
 ### Enviar Solicitud
 1. Envia tu solicitud a la API en `[POST] /api/Requests`
 1. La API valida to solicitud
-1. Si tu solicitud es valida la API agrega tu solicitud en la base de datos y te retorna tu solicitud con un `Id` y `Status: "Pending"`
+1. Si tu solicitud es valida la API agrega tu solicitud en la base de datos y notifica al Sincronizador que hay una nueva solicitud por procesar
+1. La API te retorna tu solicitud con un `Status: 201 Created`, `Id` y `Status: "Pending"`
 1. Si tu solicitud no es valida la API te retorna un `Status: 400 BadRequest` y el mensaje de error
 1. Guarda el `Id` ya que deberas consultar el estatus y respuesta de la solicitud por `Id` en `[GET] /api/Requests/{id}`
 
 ### Procesar Solicitud
-1. El Sincronizador manda una solicitud a la API buscando las solicitudes pendientes por procesar
+1. El Sincronizador se conecta con la API y espera a ser notificado de que hay solicitudes nuevas por procesar
 1. El Sincronizador valida tu solicitud
-1. Si tu solicitud es valida el Sincronizador procesa tu solicitud en CONTPAQi Comercial
+1. Si tu solicitud es valida el Sincronizador procesa tu solicitud en CONTPAQi Comercial Premium
 1. El Sincronizador envia la respuesta con el resultado de tu solicitud a la API
 1. La API asocia la respuesta a tu solicitud
 
@@ -190,7 +191,7 @@ Como podran darse cuenta la convencion de nombramiento para:
 
 El Worker Service o Sincronizador es un servicio que se instala localmente en el servidor de CONTPAQi y se encarga de procesar las solicitudes enviadas a la API en el sistema CONTPAQi Comercial Premium.
 
-El sincronizador periodicamente va y busca las solicitudes pendientes por procesar y las procesa en Comercial. Una vez procesada la solicitud envia la respuesta a la API y repite el proceso.
+El sincronizador periodicamente escucha a ser notificado de que hay solicitudes pendientes por procesar y las procesa en Comercial. Una vez procesada la solicitud envia la respuesta a la API y repite el proceso.
 
 ## Flujo de trabajo
 1. Inicializar el proceso
@@ -200,7 +201,6 @@ El sincronizador periodicamente va y busca las solicitudes pendientes por proces
 1. Buscar solicitudes pendientes por procesar
 1. Procesar solicitud
 1. Enviar la respuesta de la solicitud a la API
-1. Esperar tiempo de espera entre llamadas
 1. Si es hora de apagarse terminar loop
 1. Ir a paso 5
 1. Cerrar conexion con CONTPAQi Comercial 
