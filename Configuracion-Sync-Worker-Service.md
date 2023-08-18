@@ -15,29 +15,33 @@ Antes de poder procesar las solicitudes es necesario modificar su configuración
 * `Contpaqi` - ConnectionString al servidor de SQL de CONTPAQi necesario para que el sincronizador pueda trabajar con las bases de datos del sistema de Comercial.
 
 ## ApiSyncConfig
+
 ```json
 "ApiSyncConfig": {
   "SubscriptionKey": "00000000000000000000000000000000",
   "BaseAddress": "https://contpaqiapim.azure-api.net/comercial",
-  "WaitTime": "00:00:30",
   "ShutdownTime": "20:00:00",
   "Empresas": [ "URE180429TM6" ]
 }
 ```
+
 * `SubscriptionKey` - Llave de la suscripción que se te provee al comprar una licencia.
 * `BaseAddress` - URL de la API.
-* `WaitTime` - Tiempo de espera entre llamadas para buscar las solicitudes pendientes por procesar.
 * `ShutdownTime` - Hora en el que el sincronizador se debe de apagar.
 * `Empresas` - Lista de RFCs de las empresas con las que el sincronizador va a trabajar.
 
 ## ContpaqiComercialConfig
+
 ```json
 "ContpaqiComercialConfig": {
   "Usuario": "SUPERVISOR",
   "Contrasena": "",
+  "HayIntefazConEmpresaContabilidad": false,
   "RutaPlantillasPdf": "C:\\Compac\\Empresas\\Reportes\\Formatos Digitales\\reportes_Servidor\\COMERCIAL"
 }
 ```
+
 * `Usuario` - Usuario del sistema de Comercial.
 * `Contrasena` - Contrasena del usuario de Comercial.
+* `HayIntefazConEmpresaContabilidad` - Indica si la empresa de Comercial tiene una interfaz con Contabilidad. Al iniciar sesion tambien iniciara sesion en Contabilidad con el mismo usuario y contrasena para evitara que se abra la ventana de inicio de sesion de Contabilidad.
 * `RutaPlantillasPdf` - Ruta del directorio donde se encuentran las plantillas para generar los PDF.
