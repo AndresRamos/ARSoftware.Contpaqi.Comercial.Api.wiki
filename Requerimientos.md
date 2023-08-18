@@ -1,8 +1,8 @@
 # CONTPAQi Comercial Premium
 * Tener instalado el sistema de [CONTPAQi Comercial Premium](https://www.contpaqi.com/comercial)
-* Version 8.1.1 Service Pack 1
+* Version 8.2.1
 
-El sincronizador está probado para funcionar con la version especificada. Es probable que también pueda funcionar con versiones anteriores, pero no está garantizado, todo depende de si cambio o no el esquema de las bases de datos o SDK entre las versiones.
+El sincronizador está probado para funcionar con la version especificada. Es probable que funcione con versiones anteriores de CONTPAQi Comercial pero no está garantizado, todo depende de si cambio o no el esquema de las bases de datos o el SDK entre las versiones.
 
 # .NET Runtime
 * .NET Desktop Runtime (x86) >= 7.0.0 - Este es un requerimiento del sincronizador.
