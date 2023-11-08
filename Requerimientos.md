@@ -1,6 +1,6 @@
 # CONTPAQi Comercial Premium
 * Tener instalado el sistema de [CONTPAQi Comercial Premium](https://www.contpaqi.com/comercial)
-* Version 8.2.1
+* Version 9.0.1 SP 1
 
 El sincronizador está probado para funcionar con la version especificada. Es probable que funcione con versiones anteriores de CONTPAQi Comercial pero no está garantizado, todo depende de si cambio o no el esquema de las bases de datos o el SDK entre las versiones.
 
