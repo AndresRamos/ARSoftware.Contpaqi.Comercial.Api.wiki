@@ -5,7 +5,7 @@
 El sincronizador está probado para funcionar con la version especificada. Es probable que funcione con versiones anteriores de CONTPAQi Comercial pero no está garantizado, todo depende de si cambio o no el esquema de las bases de datos o el SDK entre las versiones.
 
 # .NET Runtime
-* .NET Desktop Runtime (x86) >= 7.0.0 - Este es un requerimiento del sincronizador.
+* .NET Desktop Runtime (x86) >= 8.0.0 - Este es un requerimiento del sincronizador.
 
 Puedes descargar el .NET Runtime en [Download .NET 7.0](https://dotnet.microsoft.com/en-us/download/dotnet/7.0).
 
