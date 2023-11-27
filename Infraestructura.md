@@ -40,6 +40,7 @@ Cuando envias una solicitud HTTP a la API debes agrear los siguientes `Headers`:
  
 - `Ocp-Apim-Subscription-Key` - Tu licencia de suscripcion al servicio web
 - `x-Empresa-Rfc` - El RFC de la empresa en CONTPAQi Comercial donde se va a procesar la solicitud
+- `x-Esperar-Respuesta` - Valor que indica a la API a esperar hasta 25 segundos a que el sincronizador termine de procesar la solicitud.
 
 #### Errores
 
