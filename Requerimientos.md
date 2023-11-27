@@ -7,7 +7,7 @@ El sincronizador está probado para funcionar con la version especificada. Es pr
 # .NET Runtime
 * .NET Desktop Runtime (x86) >= 8.0.0 - Este es un requerimiento del sincronizador.
 
-Puedes descargar el .NET Runtime en [Download .NET 7.0](https://dotnet.microsoft.com/en-us/download/dotnet/7.0).
+Puedes descargar el .NET Runtime en [Download .NET 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0).
 
 # SQL Server
 * Instancia de [SQL Server](https://www.microsoft.com/en-us/sql-server/sql-server-downloads). Normalmente cuando se instala el sistema de CONTPAQi Comercial Premium o algún otro sistema de CONTPAQi estos generan una instancia de SQL con el nombre `[Servidor]\COMPAC`
