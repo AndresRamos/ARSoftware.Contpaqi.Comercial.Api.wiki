@@ -37,7 +37,10 @@ Antes de poder procesar las solicitudes es necesario modificar su configuración
   "Usuario": "SUPERVISOR",
   "Contrasena": "",
   "HayIntefazConEmpresaContabilidad": false,
-  "RutaPlantillasPdf": "C:\\Compac\\Empresas\\Reportes\\Formatos Digitales\\reportes_Servidor\\COMERCIAL"
+  "RutaPlantillasPdf": "C:\\Compac\\Empresas\\Reportes\\Formatos Digitales\\reportes_Servidor\\COMERCIAL",
+  "EmpresasMap": {
+    "URE180429TM6": "adUNIVERSIDAD_ROBOTICA"
+  }
 }
 ```
 
@@ -45,3 +48,4 @@ Antes de poder procesar las solicitudes es necesario modificar su configuración
 * `Contrasena` - Contrasena del usuario de Comercial.
 * `HayIntefazConEmpresaContabilidad` - Indica si la empresa de Comercial tiene una interfaz con Contabilidad. Al iniciar sesion tambien iniciara sesion en Contabilidad con el mismo usuario y contrasena para evitara que se abra la ventana de inicio de sesion de Contabilidad.
 * `RutaPlantillasPdf` - Ruta del directorio donde se encuentran las plantillas para generar los PDF.
+* `EmpresasMap` - Diccionario para indicar al sincronizador la base de datos correcta de la empresa a utilizar para el RFC. Si no se configura el RFC, el sincronizador toma la primera empresa que encuentra con ese RFC.
