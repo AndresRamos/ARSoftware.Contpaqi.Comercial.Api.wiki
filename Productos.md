@@ -16,6 +16,14 @@
 - **tipo**: enum
 - **descripcion**: Tipo del producto.
 - **valores posibles**: `Producto`, `Paquete`, `Servicio`
+#### `controlExistencias`
+- **tipo**: string
+- **descripcion**: Control de existencias del producto.
+- **valores posibles**: `Ninguno`, `Unidades`, `Caracteristicas`, `Series`, `Pedimentos`, `Lotes`
+- **observaciones**: El `controlExistencias` es de tipo `[flag]` y puede contener más de un valor separado por comas. Ejemplo: `Unidades, Pedimentos` indica que el producto tiene control de existencias por unidades y pedimentos.
+#### `unidadMedida`
+- **tipo**: [UnidadMedida](#unidadmedida)
+- **descripcion**: Unidad de medida del producto.
 #### `claveSat`
 - **tipo**: string
 - **descripcion**: Clave SAT del producto.
